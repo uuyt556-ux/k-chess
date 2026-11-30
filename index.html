@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light only">
+<meta name="theme-color" content="#f6efe2">
+<meta name="description" content="K체스 — 6가지 체스판 테마와 6명의 캐릭터, AI 3단계 대국을 즐기는 프리미엄 웹 체스 게임. 원철프로그램연구소.">
+<title>K체스 · 원철프로그램연구소</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===== 타이틀 ===== -->
+  <section id="screen-title" class="screen is-active" aria-label="K체스 시작 화면">
+    <div class="title-sky" aria-hidden="true">
+      <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+      <div class="ghost-board" id="ghostBoard"></div>
+    </div>
+    <div class="title-inner">
+      <div class="emblem" id="emblem"></div>
+      <h1 class="wordmark"><span class="wm-k">K</span><span class="wm-ko">체스</span></h1>
+      <p class="wordmark-sub"><span class="en">ROYAL CHESS</span><span class="bar">·</span>왕좌를 향한 한 수</p>
+      <p class="title-lead">여섯 개의 전장, 여섯 명의 대가.<br>당신의 수로 왕좌를 차지하세요.</p>
+      <button id="btnEnter" class="btn btn-gold btn-hero" type="button">
+        <span class="btn-ico">♟</span> 게임 시작
+      </button>
+      <div class="title-chips">
+        <span>체스판 6종</span><span>캐릭터 6명</span><span>AI 3단계</span><span>2인 대전</span>
+      </div>
+    </div>
+    <footer class="brand-footer">
+      <span class="lab-badge"><span class="lab-dot"></span>원철프로그램연구소</span>
+    </footer>
+  </section>
+
+  <!-- ===== 대국 준비 ===== -->
+  <section id="screen-setup" class="screen" aria-label="대국 준비">
+    <header class="sub-top">
+      <button class="icon-btn" id="btnSetupBack" type="button" aria-label="뒤로">←</button>
+      <h2 class="sub-title">대국 준비</h2>
+      <span class="sub-note">K체스</span>
+    </header>
+    <div class="setup-scroll">
+      <div class="setup-inner">
+        <section class="panel setup-panel">
+          <div class="panel-head">
+            <h3>대국 모드</h3>
+            <p>AI와 겨루거나, 한 화면에서 둘이 대국하세요.</p>
+          </div>
+          <div class="mode-row" id="modeRow" role="group" aria-label="대국 모드">
+            <button class="mode-chip" data-mode="ai" data-level="easy" type="button">
+              <span class="mode-ico">🌱</span><b>AI 초급</b><small>처음 배우는 분께</small>
+            </button>
+            <button class="mode-chip is-on" data-mode="ai" data-level="medium" type="button">
+              <span class="mode-ico">⚔️</span><b>AI 중급</b><small>2수 앞을 읽는 상대</small>
+            </button>
+            <button class="mode-chip" data-mode="ai" data-level="hard" type="button">
+              <span class="mode-ico">🔥</span><b>AI 고급</b><small>4수 앞을 읽는 상대</small>
+            </button>
+            <button class="mode-chip" data-mode="pvp" type="button">
+              <span class="mode-ico">👥</span><b>2인 대전</b><small>한 화면에서 번갈아</small>
+            </button>
+          </div>
+        </section>
+
+        <section class="panel setup-panel">
+          <div class="panel-head">
+            <h3>나의 캐릭터</h3>
+            <p>판 위에 함께 설 대가를 고르세요.</p>
+          </div>
+          <div class="char-grid" id="charGrid" role="listbox" aria-label="캐릭터 선택"></div>
+          <div class="char-spotlight" id="charSpotlight"></div>
+        </section>
+
+        <section class="panel setup-panel">
+          <div class="panel-head">
+            <h3>상대 캐릭터</h3>
+            <p id="oppCharNote">AI가 이 캐릭터로 나옵니다. 원하면 바꿀 수 있어요.</p>
+          </div>
+          <div class="opp-row" id="oppRow" role="listbox" aria-label="상대 캐릭터 선택"></div>
+        </section>
+
+        <section class="panel setup-panel">
+          <div class="panel-head">
+            <h3>체스판 테마</h3>
+            <p>대국의 분위기를 결정할 여섯 개의 판.</p>
+          </div>
+          <div class="theme-row" id="themeRow" role="listbox" aria-label="체스판 테마 선택"></div>
+        </section>
+
+        <div class="setup-cta">
+          <button id="btnStart" class="btn btn-gold btn-start" type="button">대국 시작 <span class="arrow">→</span></button>
+          <p class="setup-cta-note" id="setupSummary">AI 중급 · 클래식 원목</p>
+        </div>
+      </div>
+    </div>
+    <footer class="brand-footer">
+      <span class="lab-badge"><span class="lab-dot"></span>원철프로그램연구소</span>
+    </footer>
+  </section>
+
+  <!-- ===== 대국 ===== -->
+  <section id="screen-game" class="screen" aria-label="대국 화면">
+    <header class="game-top">
+      <button class="icon-btn ghost" id="btnLobby" type="button" aria-label="로비로">←</button>
+      <div class="game-brand">
+        <b>K체스</b>
+        <span id="gameModeLabel">AI · 중급</span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btnSound" type="button" aria-label="소리 켜기/끄기" title="소리">🔊</button>
+        <button class="icon-btn" id="btnUndo" type="button" aria-label="무르기" title="무르기">↶</button>
+        <button class="icon-btn" id="btnNew" type="button" aria-label="새 게임" title="새 게임">⟳</button>
+        <button class="icon-btn danger" id="btnResign" type="button" aria-label="기권" title="기권">⚑</button>
+      </div>
+    </header>
+
+    <main class="game-main">
+      <section class="board-col">
+        <div class="player-bar opp" id="oppBar">
+          <div class="pb-ava" id="oppAva"></div>
+          <div class="pb-info">
+            <div class="pb-name"><b id="oppName">상대</b><span id="oppTitle">도전자</span></div>
+            <div class="pb-caps" id="oppCaps"></div>
+          </div>
+          <div class="pb-score" id="oppScore"></div>
+        </div>
+
+        <div class="board-shell" id="boardShell">
+          <div class="board-frame">
+            <div class="board" id="board" data-theme="wood" role="grid" aria-label="체스판"></div>
+            <div class="board-toast" id="boardToast"></div>
+            <div class="board-think" id="boardThink"><span></span><span></span><span></span> 생각 중</div>
+          </div>
+        </div>
+
+        <div class="player-bar me" id="meBar">
+          <div class="pb-ava" id="meAva"></div>
+          <div class="pb-info">
+            <div class="pb-name"><b id="meName">나</b><span id="meTitle">도전자</span></div>
+            <div class="pb-caps" id="meCaps"></div>
+          </div>
+          <div class="pb-score" id="meScore"></div>
+        </div>
+      </section>
+
+      <aside class="side-col">
+        <div class="panel status-panel">
+          <div class="turn-line">
+            <span class="turn-dot" id="turnDot"></span>
+            <div>
+              <b id="turnText">백의 차례</b>
+              <small id="turnHint">기물을 눌러 이동하세요</small>
+            </div>
+          </div>
+          <div class="eval-bar" aria-hidden="true"><span class="eval-fill" id="evalFill"></span></div>
+          <div class="status-meta">
+            <span>기물 점수</span><b id="materialText">0 : 0</b>
+          </div>
+        </div>
+
+        <div class="panel moves-panel">
+          <div class="moves-head"><h3>기보</h3><span id="moveCount">0수</span></div>
+          <ol class="moves-list" id="movesList"></ol>
+          <div class="moves-empty" id="movesEmpty">첫 수를 두면 기보가 기록됩니다.</div>
+        </div>
+
+        <div class="side-actions">
+          <button class="btn btn-line" id="btnThemeToggle" type="button">🎨 판 테마 바꾸기</button>
+        </div>
+      </aside>
+    </main>
+
+    <footer class="brand-footer">
+      <span class="lab-badge"><span class="lab-dot"></span>원철프로그램연구소</span>
+    </footer>
+  </section>
+</div>
+
+<!-- 프로모션 -->
+<div class="modal" id="promoModal" role="dialog" aria-modal="true" aria-labelledby="promoTitle">
+  <div class="modal-card">
+    <h3 id="promoTitle">폰 승급</h3>
+    <p>어떤 기물로 승급하시겠습니까?</p>
+    <div class="promo-grid" id="promoGrid"></div>
+  </div>
+</div>
+
+<!-- 결과 -->
+<div class="modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+  <div class="modal-card result-card">
+    <div class="result-emblem" id="resultEmblem">♔</div>
+    <h3 id="resultTitle">승리!</h3>
+    <p id="resultSub">상대의 왕을 잡았습니다.</p>
+    <div class="result-chars" id="resultChars"></div>
+    <div class="result-actions">
+      <button class="btn btn-gold" id="btnRematch" type="button">다시 대국</button>
+      <button class="btn btn-line" id="btnResultLobby" type="button">로비로</button>
+    </div>
+  </div>
+</div>
+
+<!-- 테마 퀵 선택 -->
+<div class="modal sheet" id="themeModal" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
+  <div class="modal-card sheet-card">
+    <h3 id="themeTitle">체스판 테마</h3>
+    <div class="theme-row in-modal" id="themeRowModal"></div>
+    <button class="btn btn-line" id="btnThemeClose" type="button">닫기</button>
+  </div>
+</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="unused" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/></linearGradient>
+  </defs>
+</svg>
+
+<script src="engine.js"></script>
+<script src="ai.js"></script>
+<script src="audio.js"></script>
+<script src="art.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
